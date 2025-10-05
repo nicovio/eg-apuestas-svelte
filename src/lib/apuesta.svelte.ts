@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import { Resultado } from './resultado'
+import { SvelteDate } from 'svelte/reactivity'
 
 export const MONTO_MINIMO_PLENO = 10
 
@@ -80,7 +81,7 @@ export class Apuesta {
 
   validarApuesta() {
     this.errors.length = 0 // TODO: add a helper function
-    const now = new Date()
+    const now = new SvelteDate()
     now.setHours(0, 0, 0, 0)
     if (!this.fecha) {
       this.addError('fecha', 'Debe ingresar una fecha de apuesta')

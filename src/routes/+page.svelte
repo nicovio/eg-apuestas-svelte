@@ -54,7 +54,7 @@
 			  apuesta.valorApostado = ''
 			}}
 		>
-			{#each tiposApuesta as tipo}
+			{#each tiposApuesta as tipo (tipo)}
 				<option value={tipo}>{tipo.descripcion}</option>
 			{/each}
 		</select>
@@ -70,7 +70,7 @@
 			disabled={!apuesta.tipoApuesta?.valoresAApostar}
 			required={true}
 		>
-			{#each apuesta.tipoApuesta?.valoresAApostar ?? [] as valor}
+			{#each apuesta.tipoApuesta?.valoresAApostar ?? [] as valor (valor)}
 				<option value={valor}>{valor}</option>
 			{/each}
 		</select>
